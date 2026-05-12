@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IntelliJ IDEA Ultimate · 採購評估報告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;500;600&family=Noto+Serif+TC:wght@200;300;400;500;600&family=Noto+Sans+JP:wght@200;300;400;500&family=Noto+Sans+TC:wght@200;300;400;500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:        #F2EDE2;
+    --paper-soft:   #ECE6D8;
+    --paper-light:  #F7F4EC;
+    --ink:          #2A2622;
+    --ink-mid:      #5C544B;
+    --ink-soft:     #8A8278;
+    --line:         #C9C2B2;
+    --line-soft:    #DCD5C5;
+    --accent:       #B85A3A;
+    --accent-soft:  #E8D8CC;
+    --olive:        #7A7556;
+    --moss:         #5F6B53;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', 'Noto Sans JP', -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.85;
+    font-weight: 300;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184, 90, 58, 0.015) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(122, 117, 86, 0.02) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 56px; }
+
+  /* ─── MASTHEAD ─── */
+  .masthead { padding-top: 48px; padding-bottom: 12px; }
+  .masthead-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 400;
+  }
+  .mark { display: inline-flex; align-items: center; gap: 10px; }
+  .mark-dot {
+    width: 7px; height: 7px;
+    background: var(--accent); border-radius: 50%; display: inline-block;
+  }
+
+  /* ─── HERO ─── */
+  .hero { padding: 96px 0 80px; }
+  .hero-jp {
+    font-family: 'Noto Serif JP', 'Noto Serif TC', serif;
+    font-weight: 300; font-size: 13px;
+    letter-spacing: 0.5em; color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    font-size: clamp(38px, 5vw, 56px);
+    font-weight: 300; line-height: 1.25;
+    letter-spacing: 0.04em; margin-bottom: 8px; color: var(--ink);
+  }
+  .hero h1 .sub {
+    display: block; font-size: 0.55em;
+    color: var(--ink-mid); font-weight: 200;
+    margin-top: 16px; letter-spacing: 0.12em;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.3em;
+    color: var(--ink-soft); text-transform: uppercase;
+    margin-bottom: 36px; font-weight: 400;
+  }
+  .hero-lede {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    font-size: 16px; line-height: 2;
+    color: var(--ink-mid); font-weight: 300;
+    max-width: 640px; margin-top: 64px;
+    letter-spacing: 0.03em;
+  }
+  .hero-lede::before {
+    content: ''; display: block;
+    width: 32px; height: 1px;
+    background: var(--accent); margin-bottom: 28px;
+  }
+
+  /* ─── KEY SUMMARY ─── */
+  .key-summary {
+    margin: 64px 0 0; padding: 40px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .summary-stat {
+    text-align: left; padding: 0 16px;
+    border-right: 1px solid var(--line-soft);
+  }
+  .summary-stat:last-child { border-right: none; }
+  .summary-stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--ink-soft);
+    margin-bottom: 14px; font-weight: 400;
+  }
+  .summary-stat-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 32px; font-weight: 300;
+    color: var(--ink); line-height: 1; letter-spacing: 0.02em;
+  }
+  .summary-stat-num .unit {
+    font-size: 13px; color: var(--ink-soft);
+    margin-left: 4px; font-weight: 300;
+  }
+  .summary-stat-num.accent { color: var(--accent); }
+  .summary-stat-sub {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px; color: var(--ink-soft);
+    margin-top: 8px; letter-spacing: 0.05em; font-weight: 300;
+  }
+
+  /* ─── SECTION ─── */
+  section { padding: 96px 0; }
+  .section-head { margin-bottom: 64px; }
+  .section-meta {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--ink-soft); font-weight: 400;
+  }
+  .section-meta .num { color: var(--accent); font-weight: 500; }
+  .section-meta .bracket { color: var(--line); }
+  .section-title {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 300; line-height: 1.35;
+    letter-spacing: 0.06em; color: var(--ink); margin-bottom: 20px;
+  }
+  .section-intro {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px; line-height: 1.95;
+    color: var(--ink-mid); max-width: 580px;
+    font-weight: 300; letter-spacing: 0.03em;
+  }
+
+  /* ─── DEVELOPER TABLE ─── */
+  .dev-table {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .dev-header {
+    display: grid; grid-template-columns: 180px 1fr 1fr;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 400;
+  }
+  .dev-header > div { padding: 0 20px; }
+  .dev-header .dev-name {
+    color: var(--ink); font-family: 'Noto Serif TC', serif;
+    font-size: 18px; letter-spacing: 0.08em;
+    text-transform: none; font-weight: 400;
+  }
+  .dev-header .dev-name small {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--ink-soft);
+    letter-spacing: 0.2em; margin-top: 6px;
+    text-transform: uppercase; font-weight: 400;
+  }
+  .dev-row {
+    display: grid; grid-template-columns: 180px 1fr 1fr;
+    padding: 28px 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .dev-row:last-child { border-bottom: none; }
+  .dev-row > div { padding: 0 20px; }
+  .dev-key {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    color: var(--ink-soft); font-size: 13px;
+    letter-spacing: 0.1em; font-weight: 300;
+  }
+  .dev-key::before { content: '— '; color: var(--line); }
+  .dev-val {
+    font-size: 14.5px; color: var(--ink);
+    line-height: 1.8; font-weight: 300;
+  }
+  .dots { display: inline-flex; gap: 6px; margin-bottom: 10px; }
+  .dots span {
+    width: 7px; height: 7px;
+    border: 1px solid var(--ink-mid); border-radius: 50%;
+  }
+  .dots span.fill { background: var(--accent); border-color: var(--accent); }
+  .impact-text {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--accent);
+    letter-spacing: 0.1em; margin-bottom: 4px; font-weight: 400;
+  }
+
+  /* ─── PRICING ─── */
+  .price-block { margin-bottom: 80px; }
+  .price-block:last-child { margin-bottom: 0; }
+  .price-label {
+    display: flex; align-items: baseline; gap: 20px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .price-label h3 {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    font-size: 24px; font-weight: 300;
+    letter-spacing: 0.08em; color: var(--ink);
+  }
+  .price-label .en {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--ink-soft); font-weight: 400;
+  }
+  .price-note {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px; color: var(--ink-soft);
+    font-weight: 300; margin-bottom: 36px;
+    font-style: italic; letter-spacing: 0.04em;
+  }
+  .price-list { border-top: 1px solid var(--line); }
+  .price-item {
+    display: grid; grid-template-columns: 1fr 140px 140px;
+    padding: 28px 0; border-bottom: 1px solid var(--line-soft);
+    align-items: baseline; gap: 20px;
+  }
+  .price-item.total {
+    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    padding-top: 32px; padding-bottom: 32px;
+    background: linear-gradient(to right, transparent, var(--paper-soft) 30%, var(--paper-soft) 70%, transparent);
+  }
+  .price-item-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px; font-weight: 300;
+    letter-spacing: 0.04em; color: var(--ink);
+  }
+  .price-item-name .en {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--ink-soft);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-top: 4px; font-weight: 400;
+  }
+  .price-item.total .price-item-name { font-size: 17px; }
+  .price-cell { text-align: right; }
+  .price-cell-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--ink-soft);
+    margin-bottom: 6px; font-weight: 400;
+  }
+  .price-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 26px; font-weight: 300;
+    color: var(--ink); letter-spacing: 0.01em;
+  }
+  .price-num .cur {
+    font-size: 13px; color: var(--ink-soft);
+    margin-right: 3px; vertical-align: 4px;
+  }
+  .price-item.total .price-num { color: var(--accent); font-size: 30px; }
+  .price-item.total .price-num .cur { color: var(--accent); opacity: 0.7; }
+
+  /* ─── LADDER ─── */
+  .ladder {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .ladder-row { display: contents; }
+  .ladder-cell {
+    padding: 24px 16px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 14px; font-weight: 300;
+  }
+  .ladder-row:last-child .ladder-cell { border-bottom: 1px solid var(--line); }
+  .ladder-head {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--ink-soft);
+    padding: 16px 16px; font-weight: 400;
+    border-bottom: 1px solid var(--line);
+  }
+  .ladder-label { font-family: 'Noto Serif TC', serif; color: var(--ink); }
+  .ladder-label .en {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; color: var(--ink-soft);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-top: 4px; font-weight: 400;
+  }
+  .ladder-value {
+    font-family: 'Noto Serif TC', serif; color: var(--ink);
+    font-size: 15px; text-align: right;
+  }
+  .ladder-value .cur {
+    color: var(--ink-soft); font-size: 11px; margin-right: 2px;
+  }
+  .ladder-row.total .ladder-cell {
+    background: var(--paper-soft);
+    border-bottom: 1px solid var(--line);
+  }
+  .ladder-row.total .ladder-value {
+    color: var(--accent); font-size: 17px; font-weight: 400;
+  }
+  .ladder-row.total .ladder-value .cur { color: var(--accent); opacity: 0.7; }
+  .ladder-row.total .ladder-label { color: var(--ink); font-weight: 400; }
+  .discount-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; color: var(--accent);
+    letter-spacing: 0.1em; margin-left: 6px; font-weight: 400;
+  }
+
+  /* ─── LICENSE COMPARISON ─── */
+  .compare-head {
+    display: grid; grid-template-columns: 160px 1fr 1fr;
+    padding: 24px 0 22px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .compare-head > div { padding: 0 20px; }
+  .compare-head-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--ink-soft);
+    font-weight: 400; padding-top: 6px;
+  }
+  .compare-head-title {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    font-size: 20px; color: var(--ink);
+    font-weight: 400; letter-spacing: 0.08em;
+  }
+  .compare-head-title .en {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--ink-soft);
+    letter-spacing: 0.2em; margin-top: 6px;
+    text-transform: uppercase; font-weight: 400;
+  }
+  .compare-head-title .seal {
+    display: inline-block; margin-left: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 2px 6px; letter-spacing: 0.15em;
+    vertical-align: 4px; font-weight: 400;
+  }
+  .compare-row {
+    display: grid; grid-template-columns: 160px 1fr 1fr;
+    padding: 26px 0; border-bottom: 1px solid var(--line-soft);
+    align-items: start;
+  }
+  .compare-row:last-child { border-bottom: 1px solid var(--line); }
+  .compare-row > div { padding: 0 20px; }
+  .compare-key {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    color: var(--ink-soft); font-size: 13px;
+    letter-spacing: 0.1em; font-weight: 300; padding-top: 2px;
+  }
+  .compare-key::before { content: '— '; color: var(--line); }
+  .compare-val {
+    font-size: 14.5px; color: var(--ink);
+    line-height: 1.85; font-weight: 300; letter-spacing: 0.02em;
+  }
+  .compare-val .small {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--ink-soft);
+    letter-spacing: 0.15em; margin-top: 4px;
+    text-transform: uppercase; font-weight: 400;
+  }
+  .compare-val.accent { color: var(--accent); }
+
+  /* ─── WHY AI ─── */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr; gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .why-item {
+    display: grid; grid-template-columns: 80px 200px 1fr;
+    padding: 36px 0; border-bottom: 1px solid var(--line-soft);
+    align-items: start; gap: 32px;
+  }
+  .why-item:last-child { border-bottom: 1px solid var(--line); }
+  .why-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px; color: var(--accent);
+    letter-spacing: 0.2em; font-weight: 300; padding-top: 4px;
+  }
+  .why-title {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    font-size: 19px; font-weight: 400;
+    color: var(--ink); letter-spacing: 0.06em; line-height: 1.4;
+  }
+  .why-title .en {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--ink-soft);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-top: 8px; font-weight: 400;
+  }
+  .why-desc {
+    font-size: 14.5px; color: var(--ink-mid);
+    line-height: 2; font-weight: 300;
+    letter-spacing: 0.03em; padding-top: 4px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 64px 0 80px;
+    border-top: 1px solid var(--line); margin-top: 32px;
+  }
+  .footer-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--ink-soft); font-weight: 400;
+  }
+  .footer-symbol {
+    width: 12px; height: 12px; border: 1px solid var(--ink-soft);
+  }
+  .footer-note {
+    margin-top: 28px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 12px; color: var(--ink-soft);
+    font-style: italic; letter-spacing: 0.05em;
+    line-height: 1.8; max-width: 600px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 760px) {
+    .wrap { padding: 0 24px; }
+    .hero { padding: 64px 0 56px; }
+    section { padding: 64px 0; }
+    .dev-header, .dev-row { grid-template-columns: 1fr; gap: 16px; }
+    .dev-header > div, .dev-row > div { padding: 0; }
+    .dev-row > div + div { margin-top: 12px; }
+    .price-item { grid-template-columns: 1fr; gap: 12px; }
+    .price-cell { text-align: left; }
+    .ladder { display: block; }
+    .ladder-row { display: block; padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+    .ladder-cell { padding: 6px 0; border-bottom: none; }
+    .ladder-head { display: none; }
+    .ladder-value { text-align: left; }
+    .compare-head, .compare-row { grid-template-columns: 1fr; gap: 8px; }
+    .compare-head > div, .compare-row > div { padding: 8px 0; }
+    .compare-row > div + div {
+      border-top: 1px dashed var(--line-soft);
+      padding-top: 16px; margin-top: 8px;
+    }
+    .why-item { grid-template-columns: 1fr; gap: 12px; }
+    .key-summary { grid-template-columns: 1fr; gap: 24px; }
+    .summary-stat {
+      border-right: none;
+      border-bottom: 1px solid var(--line-soft);
+      padding-bottom: 24px;
+    }
+    .summary-stat:last-child { border-bottom: none; padding-bottom: 0; }
+  }
+
+  @media print { body { background: white; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-row">
+      <span class="mark"><span class="mark-dot"></span>Internal Document · Procurement</span>
+      <span>2026 / Q2</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-jp">調 達 評 價 書</div>
+    <div class="hero-eyebrow">─ Procurement Evaluation</div>
+    <h1>
+      IntelliJ IDEA Ultimate<br>採購評估報告
+      <span class="sub">含 JetBrains AI Pro 加購方案</span>
+    </h1>
+
+    <p class="hero-lede">
+      開發團隊對 Ultimate 版依賴度極高。第二位開發者特別指出，AI 與自動化診斷能大幅減少代碼進入生產環境後的維修成本。若加購 AI Pro，預期可進一步提升生成測試案例與代碼解釋的效率。
+    </p>
+
+    <div class="key-summary">
+      <div class="summary-stat">
+        <div class="summary-stat-label">影響力 / Impact</div>
+        <div class="summary-stat-num accent">5<span class="unit">／5</span></div>
+        <div class="summary-stat-sub">兩位開發者一致評分</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-label">產能 / Productivity</div>
+        <div class="summary-stat-num">60<span class="unit">%</span></div>
+        <div class="summary-stat-sub">失去工具後僅剩此水平</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="bracket">［</span>
+        <span class="num">No. 01</span>
+        <span class="bracket">／</span>
+        <span>Developer Feedback</span>
+        <span class="bracket">］</span>
+      </div>
+      <h2 class="section-title">後端開發者　使用回饋</h2>
+      <p class="section-intro">兩位開發者皆對 Ultimate 版本給出滿分依賴度，並期望延續使用以維持開發效率。</p>
+    </div>
+
+    <div class="dev-table">
+      <div class="dev-header">
+        <div></div>
+        <div class="dev-name">開發者 A<small>Developer A · Trial</small></div>
+        <div class="dev-name">開發者 B<small>Developer B · Strong Need</small></div>
+      </div>
+
+      <div class="dev-row">
+        <div class="dev-key">關鍵依賴功能</div>
+        <div class="dev-val">Spring 框架 · SQL 工具<br>Docker · Git 版控</div>
+        <div class="dev-val">Spring Bean 追蹤<br>複雜專案重構 · HTTP Client</div>
+      </div>
+
+      <div class="dev-row">
+        <div class="dev-key">工作影響程度</div>
+        <div class="dev-val">
+          <div class="dots">
+            <span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span>
+          </div>
+          <span class="impact-text">5 / 5 · 嚴重影響</span>
+        </div>
+        <div class="dev-val">
+          <div class="dots">
+            <span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span>
+          </div>
+          <span class="impact-text">5 / 5 · 產能剩 6 成</span>
+        </div>
+      </div>
+
+      <div class="dev-row">
+        <div class="dev-key">替代方案意願</div>
+        <div class="dev-val">可以評估</div>
+        <div class="dev-val">希望延續使用　必要時可考慮個人訂閱</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="bracket">［</span>
+        <span class="num">No. 02</span>
+        <span class="bracket">／</span>
+        <span>Pricing · USD · 2026</span>
+        <span class="bracket">］</span>
+      </div>
+      <h2 class="section-title">組織與個人　費用對比</h2>
+      <p class="section-intro">官方提供組織與個人兩條授權路徑。組織版以 Per User 計費，個人版享有續約折扣。</p>
+    </div>
+
+    <!-- ORG -->
+    <div class="price-block">
+      <div class="price-label">
+        <h3>組織授權</h3>
+        <span class="en">─ Organization</span>
+      </div>
+      <p class="price-note">企業採購首選。費用為 Per User（每位使用者）。</p>
+
+      <div class="price-list">
+        <div class="price-item">
+          <div class="price-item-name">
+            IntelliJ IDEA Ultimate
+            <span class="en">Core IDE</span>
+          </div>
+          <div class="price-cell">
+            <div class="price-cell-label">Yearly</div>
+            <div class="price-num"><span class="cur">$</span>719</div>
+          </div>
+          <div class="price-cell">
+            <div class="price-cell-label">Monthly</div>
+            <div class="price-num"><span class="cur">$</span>71.9</div>
+          </div>
+        </div>
+
+        <div class="price-item">
+          <div class="price-item-name">
+            JetBrains AI Pro
+            <span class="en">Add-on</span>
+          </div>
+          <div class="price-cell">
+            <div class="price-cell-label">Yearly</div>
+            <div class="price-num"><span class="cur">$</span>200</div>
+          </div>
+          <div class="price-cell">
+            <div class="price-cell-label">Monthly</div>
+            <div class="price-num"><span class="cur">$</span>20.0</div>
+          </div>
+        </div>
+
+        <div class="price-item total">
+          <div class="price-item-name">
+            Ultimate ＋ AI Pro 合計
+            <span class="en">Bundle Total</span>
+          </div>
+          <div class="price-cell">
+            <div class="price-cell-label">Yearly</div>
+            <div class="price-num"><span class="cur">$</span>919</div>
+          </div>
+          <div class="price-cell">
+            <div class="price-cell-label">Monthly</div>
+            <div class="price-num"><span class="cur">$</span>91.9</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONAL -->
+    <div class="price-block">
+      <div class="price-label">
+        <h3>個人授權</h3>
+        <span class="en">─ Personal</span>
+      </div>
+      <p class="price-note">由開發者自行負擔。IDE 享續約折扣，AI Pro 固定價格、不參與折扣。</p>
+
+      <div class="ladder">
+        <div class="ladder-head">產品 / Product</div>
+        <div class="ladder-head" style="text-align: right;">第一年 / Y1</div>
+        <div class="ladder-head" style="text-align: right;">第二年 / Y2<span class="discount-tag">−20%</span></div>
+        <div class="ladder-head" style="text-align: right;">第三年起 / Y3+<span class="discount-tag">−40%</span></div>
+
+        <div class="ladder-row">
+          <div class="ladder-cell ladder-label">IntelliJ IDEA Ultimate<span class="en">Core IDE</span></div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>199</div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>159</div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>119</div>
+        </div>
+
+        <div class="ladder-row">
+          <div class="ladder-cell ladder-label">JetBrains AI Pro<span class="en">Add-on · Flat Rate</span></div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>100</div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>100</div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>100</div>
+        </div>
+
+        <div class="ladder-row total">
+          <div class="ladder-cell ladder-label">個人年度總計<span class="en">Annual Total</span></div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>299</div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>259</div>
+          <div class="ladder-cell ladder-value"><span class="cur">$</span>219</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 · LICENSE COMPARISON -->
+  <section>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="bracket">［</span>
+        <span class="num">No. 03</span>
+        <span class="bracket">／</span>
+        <span>License Comparison</span>
+        <span class="bracket">］</span>
+      </div>
+      <h2 class="section-title">企業授權與　個人授權的權益區別</h2>
+      <p class="section-intro">兩種授權皆可用於商業專案開發，主要差異在於授權歸屬、帳務處理、轉派彈性與折扣結構。</p>
+    </div>
+
+    <div class="compare-head">
+      <div class="compare-head-label">項目 / Item</div>
+      <div class="compare-head-title">
+        企業授權
+        <span class="seal">推薦</span>
+        <span class="en">Organization License</span>
+      </div>
+      <div class="compare-head-title">
+        個人授權
+        <span class="en">Personal License</span>
+      </div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-key">授權歸屬</div>
+      <div class="compare-val">
+        公司／企業所有
+        <span class="small">Company-Owned</span>
+      </div>
+      <div class="compare-val">
+        個人開發者所有，離職後仍可保留
+        <span class="small">Developer-Owned</span>
+      </div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-key">帳務處理</div>
+      <div class="compare-val">
+        公司統一報帳，提供商業發票
+        <span class="small">Tax Invoice Provided</span>
+      </div>
+      <div class="compare-val">
+        個人自行負擔，僅提供個人收據
+        <span class="small">Personal Receipt Only</span>
+      </div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-key">轉派彈性</div>
+      <div class="compare-val accent">
+        可在員工之間自由轉派
+        <span class="small">Reassignable Between Users</span>
+      </div>
+      <div class="compare-val">
+        綁定個人帳號，無法轉派
+        <span class="small">Non-Transferable</span>
+      </div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-key">續約折扣</div>
+      <div class="compare-val">
+        無連續訂閱折扣，每年原價
+        <span class="small">No Loyalty Discount</span>
+      </div>
+      <div class="compare-val accent">
+        Y2 −20% ／ Y3 起 −40%
+        <span class="small">Continuity Discount</span>
+      </div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-key">管理方式</div>
+      <div class="compare-val">
+        管理員後台統一管理席次與分派
+        <span class="small">Admin Console</span>
+      </div>
+      <div class="compare-val">
+        由開發者個人 JetBrains 帳號管理
+        <span class="small">Self-Managed</span>
+      </div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-key">使用裝置</div>
+      <div class="compare-val">
+        可安裝於多台裝置，同時僅啟用一個會話
+        <span class="small">Multi-Device, Single Session</span>
+      </div>
+      <div class="compare-val">
+        可安裝於多台裝置，同時僅啟用一個會話
+        <span class="small">Multi-Device, Single Session</span>
+      </div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-key">適用情境</div>
+      <div class="compare-val">
+        團隊／企業採購，需要集中管理與報帳
+        <span class="small">Teams &amp; Enterprises</span>
+      </div>
+      <div class="compare-val">
+        獨立開發者、自由工作者、自費學習者
+        <span class="small">Freelancers &amp; Self-Learners</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 · AI PRO -->
+  <section>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="bracket">［</span>
+        <span class="num">No. 04</span>
+        <span class="bracket">／</span>
+        <span>Why AI Pro</span>
+        <span class="bracket">］</span>
+      </div>
+      <h2 class="section-title">為什麼需要　AI Pro</h2>
+      <p class="section-intro">JetBrains AI Assistant 與 IDE 深度整合，相較通用型 AI 工具能更精準理解專案結構。</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">— 一</div>
+        <div class="why-title">
+          上下文感知
+          <span class="en">Context Awareness</span>
+        </div>
+        <div class="why-desc">
+          與一般 AI 不同，AI Pro 深度整合 IDE，能理解整個專案的類別依賴關係，而非僅限於單一檔案，回應更貼合實際情境。
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">— 二</div>
+        <div class="why-title">
+          代碼生成與重構
+          <span class="en">Code Generation</span>
+        </div>
+        <div class="why-desc">
+          快速生成 Unit Test、解釋複雜 SQL 語句，並可協助將舊有代碼轉換為更現代的 Java 語法，加速日常開發迭代。
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">— 三</div>
+        <div class="why-title">
+          Junie AI Agent
+          <span class="en">Autonomous Agent</span>
+        </div>
+        <div class="why-desc">
+          2025／2026 最新功能，可依自然語言指令自動完成簡單開發任務，例如建立新模組、修改多處相關配置等多步驟工作。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-row">
+      <span class="footer-symbol"></span>
+      <span>End of Document　·　文 書 終</span>
+      <span>v 3.0</span>
+    </div>
+    <p class="footer-note">
+      以上數據參考 2026 年定價資訊。個人版 AI Pro 費用約為 $10／月 或 $100／年，不包含在 IDE 的連續訂閱折扣內。實際報價以 JetBrains 官網結帳頁面為準。
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>
