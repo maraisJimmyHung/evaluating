@@ -206,6 +206,108 @@
     letter-spacing: 0.1em; margin-bottom: 4px; font-weight: 400;
   }
 
+  /* ─── DEVELOPER DETAIL BLOCKS ─── */
+  .detail-block {
+    margin-top: 88px;
+    padding-top: 56px;
+    border-top: 1px solid var(--line);
+  }
+  .detail-block-head {
+    display: flex; align-items: baseline; gap: 18px;
+    margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .detail-block-head h3 {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    font-size: 22px; font-weight: 400;
+    letter-spacing: 0.08em; color: var(--ink);
+  }
+  .detail-block-head .en {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .detail-block-head .desc {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px; color: var(--ink-soft);
+    font-style: italic; letter-spacing: 0.04em;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .detail-col {
+    padding: 36px 28px 36px 0;
+    border-right: 1px solid var(--line-soft);
+  }
+  .detail-col:last-child {
+    padding-right: 0;
+    padding-left: 28px;
+    border-right: none;
+  }
+  .detail-col-head {
+    margin-bottom: 32px;
+  }
+  .detail-col-head .name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 17px; color: var(--ink);
+    font-weight: 400; letter-spacing: 0.08em;
+  }
+  .detail-col-head .name-en {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; color: var(--ink-soft);
+    letter-spacing: 0.25em; text-transform: uppercase;
+    margin-top: 6px; font-weight: 400;
+  }
+  .detail-col-divider {
+    height: 1px;
+    background: var(--accent);
+    width: 28px;
+    margin-top: 20px;
+  }
+
+  .detail-item {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .detail-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .detail-item:first-of-type {
+    padding-top: 0;
+  }
+  .detail-item-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px; color: var(--accent);
+    letter-spacing: 0.2em; font-weight: 300;
+    margin-bottom: 8px;
+  }
+  .detail-item-title {
+    font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+    font-size: 15px; color: var(--ink);
+    font-weight: 500; letter-spacing: 0.04em;
+    margin-bottom: 10px; line-height: 1.5;
+  }
+  .detail-item-desc {
+    font-size: 13.5px; color: var(--ink-mid);
+    line-height: 1.95; font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+  .detail-item-desc code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    background: var(--paper-soft);
+    padding: 1px 6px;
+    color: var(--ink);
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+  }
+
   /* ─── PRICING ─── */
   .price-block { margin-bottom: 80px; }
   .price-block:last-child { margin-bottom: 0; }
@@ -442,6 +544,16 @@
     .dev-header, .dev-row { grid-template-columns: 1fr; gap: 16px; }
     .dev-header > div, .dev-row > div { padding: 0; }
     .dev-row > div + div { margin-top: 12px; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .detail-col {
+      padding: 32px 0;
+      border-right: none;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .detail-col:last-child {
+      padding: 32px 0 0;
+      border-bottom: none;
+    }
     .price-item { grid-template-columns: 1fr; gap: 12px; }
     .price-cell { text-align: left; }
     .ladder { display: block; }
@@ -507,7 +619,7 @@
     </div>
   </section>
 
-  <!-- SECTION 1 -->
+  <!-- SECTION 1 · DEVELOPER FEEDBACK -->
   <section>
     <div class="section-head">
       <div class="section-meta">
@@ -521,6 +633,7 @@
       <p class="section-intro">兩位開發者皆對 Ultimate 版本給出滿分依賴度，並期望延續使用以維持開發效率。</p>
     </div>
 
+    <!-- Overview Table -->
     <div class="dev-table">
       <div class="dev-header">
         <div></div>
@@ -556,9 +669,84 @@
         <div class="dev-val">希望延續使用　必要時可考慮個人訂閱</div>
       </div>
     </div>
+
+    <!-- Detailed Notes -->
+    <div class="detail-block">
+      <div class="detail-block-head">
+        <h3>詳細回饋　補充</h3>
+        <span class="en">─ Detailed Notes</span>
+        <span class="desc">開發者各自就日常工作場景，提供具體的使用案例與技術細節。</span>
+      </div>
+
+      <div class="detail-grid">
+        <!-- Developer A column -->
+        <div class="detail-col">
+          <div class="detail-col-head">
+            <div class="name">開發者 A<span class="name-en">Developer A · Trial</span></div>
+            <div class="detail-col-divider"></div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-item-num">— 一</div>
+            <div class="detail-item-title">後端開發的關鍵依賴</div>
+            <div class="detail-item-desc">
+              在 Java 與 Spring 後端開發中扮演核心角色。若失去 Ultimate 付費版，許多必備功能將難以替代，開發流暢度與功能完整性都會顯著下降，影響專案推進節奏。
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-item-num">— 二</div>
+            <div class="detail-item-title">每日高頻使用</div>
+            <div class="detail-item-desc">
+              已成為日常開發流程中不可或缺的核心工具，從程式撰寫、除錯到資料庫操作，每個工作日皆持續仰賴其支援，並非偶發性使用。
+            </div>
+          </div>
+        </div>
+
+        <!-- Developer B column -->
+        <div class="detail-col">
+          <div class="detail-col-head">
+            <div class="name">開發者 B<span class="name-en">Developer B · Strong Need</span></div>
+            <div class="detail-col-divider"></div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-item-num">— 一</div>
+            <div class="detail-item-title">排查 Prod 連線池問題</div>
+            <div class="detail-item-desc">
+              在 IntelliJ 內直接連 MySQL 跑 <code>SHOW PROCESSLIST</code>、<code>SHOW VARIABLES</code>，並對照 <code>application.yml</code> 的 HikariCP 設定，不用反覆切換工具。
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-item-num">— 二</div>
+            <div class="detail-item-title">Spring Bean 依賴追蹤</div>
+            <div class="detail-item-desc">
+              複雜的 <code>@Service</code> ／ <code>@Transactional</code> 自呼叫問題，IntelliJ 會主動標出 warning（例如 <code>self-invocation does not lead to actual transaction</code>），社群版偵測不到，這類 bug 上 prod 才發現代價很大。
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-item-num">— 三</div>
+            <div class="detail-item-title">多 Module Maven 專案</div>
+            <div class="detail-item-desc">
+              我們有 8+ 個 module 的依賴跳轉、跨模組重構、find usages，社群版運作有限，付費版能完整支援這類大型專案結構。
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-item-num">— 四</div>
+            <div class="detail-item-title">HTTP Client ／ DB Console 整合</div>
+            <div class="detail-item-desc">
+              直接寫在專案裡並跟 git 一起版控，QA 跟其他工程師可以直接 reuse。若沒有 Ultimate，等於要換成多個工具拼湊（DBeaver ＋ Postman ＋ 手動找 Spring Bean），開發效率大概要打 6–7 折。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- SECTION 2 -->
+  <!-- SECTION 2 · PRICING -->
   <section>
     <div class="section-head">
       <div class="section-meta">
@@ -666,12 +854,62 @@
     </div>
   </section>
 
-  <!-- SECTION 3 · LICENSE COMPARISON -->
+  <!-- SECTION 3 · AI PRO (swapped) -->
   <section>
     <div class="section-head">
       <div class="section-meta">
         <span class="bracket">［</span>
         <span class="num">No. 03</span>
+        <span class="bracket">／</span>
+        <span>Why AI Pro</span>
+        <span class="bracket">］</span>
+      </div>
+      <h2 class="section-title">為什麼需要　AI Pro</h2>
+      <p class="section-intro">JetBrains AI Assistant 與 IDE 深度整合，相較通用型 AI 工具能更精準理解專案結構。</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">— 一</div>
+        <div class="why-title">
+          上下文感知
+          <span class="en">Context Awareness</span>
+        </div>
+        <div class="why-desc">
+          與一般 AI 不同，AI Pro 深度整合 IDE，能理解整個專案的類別依賴關係，而非僅限於單一檔案，回應更貼合實際情境。
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">— 二</div>
+        <div class="why-title">
+          代碼生成與重構
+          <span class="en">Code Generation</span>
+        </div>
+        <div class="why-desc">
+          快速生成 Unit Test、解釋複雜 SQL 語句，並可協助將舊有代碼轉換為更現代的 Java 語法，加速日常開發迭代。
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">— 三</div>
+        <div class="why-title">
+          Junie AI Agent
+          <span class="en">Autonomous Agent</span>
+        </div>
+        <div class="why-desc">
+          2025／2026 最新功能，可依自然語言指令自動完成簡單開發任務，例如建立新模組、修改多處相關配置等多步驟工作。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 · LICENSE COMPARISON (swapped) -->
+  <section>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="bracket">［</span>
+        <span class="num">No. 04</span>
         <span class="bracket">／</span>
         <span>License Comparison</span>
         <span class="bracket">］</span>
@@ -778,62 +1016,12 @@
     </div>
   </section>
 
-  <!-- SECTION 4 · AI PRO -->
-  <section>
-    <div class="section-head">
-      <div class="section-meta">
-        <span class="bracket">［</span>
-        <span class="num">No. 04</span>
-        <span class="bracket">／</span>
-        <span>Why AI Pro</span>
-        <span class="bracket">］</span>
-      </div>
-      <h2 class="section-title">為什麼需要　AI Pro</h2>
-      <p class="section-intro">JetBrains AI Assistant 與 IDE 深度整合，相較通用型 AI 工具能更精準理解專案結構。</p>
-    </div>
-
-    <div class="why-grid">
-      <div class="why-item">
-        <div class="why-num">— 一</div>
-        <div class="why-title">
-          上下文感知
-          <span class="en">Context Awareness</span>
-        </div>
-        <div class="why-desc">
-          與一般 AI 不同，AI Pro 深度整合 IDE，能理解整個專案的類別依賴關係，而非僅限於單一檔案，回應更貼合實際情境。
-        </div>
-      </div>
-
-      <div class="why-item">
-        <div class="why-num">— 二</div>
-        <div class="why-title">
-          代碼生成與重構
-          <span class="en">Code Generation</span>
-        </div>
-        <div class="why-desc">
-          快速生成 Unit Test、解釋複雜 SQL 語句，並可協助將舊有代碼轉換為更現代的 Java 語法，加速日常開發迭代。
-        </div>
-      </div>
-
-      <div class="why-item">
-        <div class="why-num">— 三</div>
-        <div class="why-title">
-          Junie AI Agent
-          <span class="en">Autonomous Agent</span>
-        </div>
-        <div class="why-desc">
-          2025／2026 最新功能，可依自然語言指令自動完成簡單開發任務，例如建立新模組、修改多處相關配置等多步驟工作。
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- FOOTER -->
   <footer>
     <div class="footer-row">
       <span class="footer-symbol"></span>
       <span>End of Document　·　文 書 終</span>
-      <span>v 3.0</span>
+      <span>v 4.0</span>
     </div>
     <p class="footer-note">
       以上數據參考 2026 年定價資訊。個人版 AI Pro 費用約為 $10／月 或 $100／年，不包含在 IDE 的連續訂閱折扣內。實際報價以 JetBrains 官網結帳頁面為準。
